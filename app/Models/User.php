@@ -7,11 +7,12 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Laravel\Sanctum\HasApiTokens; // <-- Traído aquí arriba correctamente
 
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable;
+    use HasApiTokens, HasFactory, Notifiable; // <-- Agregado aquí dentro junto a los demás
 
     /**
      * The attributes that are mass assignable.
@@ -46,7 +47,8 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
-        public function albums()
+
+    public function albums()
     {
         return $this->hasMany(Album::class);
     }

@@ -9,16 +9,18 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-    public function up(): void
-    {
-        Schema::create('albums', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('user_id')->constrained()->onDelete('cascade');
-            $table->string('title');
-            $table->text('description')->nullable();
-            $table->timestamps();
-        });
-    }
+public function up(): void
+{
+    Schema::create('albums', function (Blueprint $table) {
+        $table->id();
+        $table->foreignId('user_id')
+              ->constrained()->onDelete('cascade');
+        $table->string('title');
+        $table->text('description')->nullable();
+        $table->timestamps();
+    });
+}
+
 
     /**
      * Reverse the migrations.
